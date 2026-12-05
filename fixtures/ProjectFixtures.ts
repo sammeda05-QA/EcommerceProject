@@ -8,6 +8,7 @@ import{testCase} from "../pages/TestCasesPage";
 import {Products} from "../pages/ProductPage";
 import{productDetails} from "../pages/ProductDetailsPage";
 import{cartPage} from "../pages/CartPage";
+import{PaymentPage} from "../pages/PaymentPage";
 
 type MyFixtures={
     HomePage:homePage;
@@ -18,6 +19,7 @@ type MyFixtures={
     ProductsPage:Products;
     ProductDetails:productDetails;
     CartPage:cartPage;
+    paymentPage:PaymentPage;
 }
 
 export const test = base.extend<MyFixtures>({
@@ -63,6 +65,12 @@ export const test = base.extend<MyFixtures>({
         const CartPage=new cartPage(page);
         await use(CartPage);
     }
+,
+    paymentPage:async({page},use)=>{
+        const paymentPage=new PaymentPage(page);
+        await use(paymentPage);
+    }
+
 })
 
  export{expect} from "@playwright/test";

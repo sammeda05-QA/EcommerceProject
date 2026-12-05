@@ -60,4 +60,8 @@ export class homePage{
         await this.email.fill(emailID);
         await this.emailSubscribe.click();
     }
+
+    async ClickOnCart(){
+        await this.Cart.click();
+    }
 }

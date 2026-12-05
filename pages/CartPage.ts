@@ -11,7 +11,11 @@ export class cartPage{
     private readonly cartTotal:Locator;
     private readonly cartDelete:Locator;
     private readonly proceedToCheckOut:Locator;
-
+    private readonly RegisterLogin:Locator;
+    private readonly Continue:Locator;
+    private readonly AddressDetails:Locator;
+    private readonly PlaceOrder:Locator;
+    private readonly qtyDelete:Locator;
 
     constructor(page:Page){
         this.page=page;
@@ -22,7 +26,15 @@ export class cartPage{
         this.cartQunatity=page.locator(".cart_quantity");
         this.cartTotal=page.locator(".cart_total");
         this.cartDelete=page.locator(".cart_delete");
-        this.proceedToCheckOut=page.getByRole("link",{name:'Proceed To Checkout'}); 
+       // this.proceedToCheckOut=page.getByRole("link",{name:'Proceed To Checkout',exact:true}); 
+        this.proceedToCheckOut=page.getByText("Proceed To Checkout"); 
+      // this.RegisterLogin=page.locator(".modal-body").getByRole("link",{name:'Register / Login'}).nth(1);
+        this.RegisterLogin=this.page.locator('.modal-body a[href="/login"]');
+        this.Continue=page.getByRole("link",{name:'Continue'}).first();
+        this.AddressDetails=page.locator("#address_delivery");
+        this.PlaceOrder=page.getByRole("link",{name:'Place Order'});
+        this.qtyDelete=page.locator(" .cart_quantity_delete");
+        
     }
 
     async verifyRow(ProductID:number ,description:string,price:string,qty:string,total:string){
@@ -39,5 +51,39 @@ export class cartPage{
 
     async CountOfProduct(number:number){
         await expect(this.cartProduct).toHaveCount(number);
+    }
+
+    async Register(){
+        await this.RegisterLogin.click();
+    }
+    
+    async ClickOnContinue(){
+        await this.Continue.click();
+    }
+    async ProceedToCheckout(){
+        await this.proceedToCheckOut.click();
+    }
+
+    async DeliveryAdress(name:string,address:string,city:string,state:string,postcode:string,country:string,phone:string){
+        const delivery = this.page.locator("#address_delivery");
+    await expect(delivery.locator(".address_firstname")).toHaveText(name);
+    await expect (delivery.locator(".address_address1").nth(1)).toHaveText(address);
+    await expect(delivery.locator(".address_city")).toHaveText(city);
+    await expect(delivery.locator(".address_state")).toHaveText(state);
+    await expect(delivery.locator(".address_postcode")).toHaveText(postcode);
+    await expect(delivery.locator(".address_country")).toHaveText(country);
+    await expect(delivery.locator(".address_phone")).toHaveText(phone);
+    }
+
+    async ClickRegisterLogin(){
+        await this.RegisterLogin.click();
+    }
+
+    async PlaceOrderClick(){
+        await this.PlaceOrder.click();
+    }
+
+    async RemoveFromCart(){
+        await this.qtyDelete.click();
     }
 }
