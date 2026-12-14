@@ -1,4 +1,4 @@
-import{test,expect} from "../fixtures/ProjectFixtures";
+import{test,expect} from "../../fixtures/ProjectFixtures";
 
 test.beforeEach(async({HomePage})=>{
 

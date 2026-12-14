@@ -1,4 +1,4 @@
-import {test,expect} from "../fixtures/ProjectFixtures";
+import {test,expect} from "../../fixtures/ProjectFixtures";
 
 test("Verify All Products and product detail page",async({page,HomePage,ProductsPage,ProductDetails})=>{
 //Homepage - Click on Products

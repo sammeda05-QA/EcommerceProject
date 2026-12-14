@@ -11,9 +11,10 @@ export class Products{
     private readonly Kids:Locator;
     private readonly Product:Locator;
   //  private readonly viewProduct:Locator;
-   // private readonly AddToCart:Locator;
+   private readonly AddToCart:Locator;
     private readonly ShoppingBtn:Locator;
     private readonly ViewCart:Locator;
+    
 
 constructor (page:Page){
     this.page=page;
@@ -25,10 +26,10 @@ constructor (page:Page){
     this.Men=page.getByRole("link",{name:'MEN'}).first();
     this.Kids=page.getByRole("link",{name:'KIDS'}).first();
     this.Product = page.locator('.features_items .product-image-wrapper');
-   // this.AddToCart=page.locator('//a[@data-product-id="1"]').first();
+    this.AddToCart= page.getByRole("button",{name:'Add to Cart'});
     this.ShoppingBtn=page.getByRole("button",{name:'Continue Shopping'});
     this.ViewCart=page.getByRole("link",{name:'View Cart'});
-    //this.viewProduct=page.getByRole("link",{name:`/product_details/${}`})
+
 
 
 }
@@ -44,6 +45,10 @@ async Searchproduct(ProductName:string){
     await this.SearchButton.click();
 }
 
+async viewProductByID(id:number){
+    const ViewProduct= this.page.locator(`//a[@href="/product_details/${id}"]`)
+    await ViewProduct.click();
+}
 
     async SelectProduct(index:number){
     const product= this.Product.nth(index);
@@ -51,7 +56,7 @@ async Searchproduct(ProductName:string){
     }
 
     async addProduct(id:number){
-        await this.page.locator(`//a[@data-product-id="${id}"]`).first().click();
+        await this.page.locator(`//a[@data-product-id=${id}"]`).first().click();
     }
 
     async ContinueShopping(){
@@ -69,7 +74,13 @@ async Searchproduct(ProductName:string){
 
     }
 
+    async AddProductToCart(){
+        await this.AddToCart.click();
+    }
 
+    async WomenCategory(){
+        await this.Women.click();
+    }
 
 
 

@@ -1,13 +1,17 @@
-import{test,expect} from "../fixtures/ProjectFixtures";
-import user from "../test-data/user.json";
+import {test,expect} from "../../fixtures/ProjectFixtures";
 
-test("User Creation",async({page,HomePage,LoginPage,createNewUser})=>{
+import user from "../../test-data/user.json";
+
+test("Verify Logout User",async({page,HomePage,LoginPage,createNewUser})=>{
 
     await HomePage.ProjectHomePage();
 
     await HomePage.SignupLoginPage();
-    
     await LoginPage.singUp(user.firstUser.name,user.firstUser.Email);
+
+    if(await page.getByText("Email Address already exist!").isVisible){
+        console.log("Email Already exists,Cannot proceed Further");
+    }
 
     await createNewUser.CreateNewUser(user.firstUser.Password,user.firstUser.FirstName,user.firstUser.LastName,
         user.firstUser.Company,user.firstUser.Address,user.firstUser.State,user.firstUser.City,
@@ -22,13 +26,12 @@ test("User Creation",async({page,HomePage,LoginPage,createNewUser})=>{
 
     await createNewUser.ContinueToHomePage();
 
-     await expect(page.getByText(" Logged in as ")).toBeVisible();
+    await expect(page.getByText(" Logged in as ")).toBeVisible();
 
-  /*  await createNewUser.DeleteAccount();
+    await LoginPage.LogOut();
 
-    await expect(page).toHaveURL("https://automationexercise.com/delete_account");
+    await expect(page).toHaveURL("https://automationexercise.com/login");
 
-    await expect(page.getByText("Account Deleted!")).toBeVisible();
 
-    */
+
 })

@@ -1,6 +1,6 @@
-import {test,expect} from "../fixtures/ProjectFixtures";
+import {test,expect} from "../../fixtures/ProjectFixtures";
 
-import users from "../test-data/user.json";
+import users from "../../test-data/user.json";
 
 test("Contact Us Form",async({page,HomePage,ContactUS})=>{
 
