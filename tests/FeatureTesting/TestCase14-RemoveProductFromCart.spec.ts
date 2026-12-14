@@ -1,5 +1,5 @@
-import {test,expect} from "../fixtures/ProjectFixtures";
-import { cartPage } from "../pages/CartPage";
+import {test,expect} from "../../fixtures/ProjectFixtures";
+import { cartPage } from "../../pages/CartPage";
 
 test("Remove Products From Cart",async({page,HomePage,LoginPage,ProductsPage,CartPage})=>{
 

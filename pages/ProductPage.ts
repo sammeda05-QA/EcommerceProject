@@ -14,6 +14,7 @@ export class Products{
    private readonly AddToCart:Locator;
     private readonly ShoppingBtn:Locator;
     private readonly ViewCart:Locator;
+    
 
 constructor (page:Page){
     this.page=page;
@@ -77,7 +78,9 @@ async viewProductByID(id:number){
         await this.AddToCart.click();
     }
 
-
+    async WomenCategory(){
+        await this.Women.click();
+    }
 
 
 

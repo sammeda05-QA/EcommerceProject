@@ -1,6 +1,6 @@
-import{test,expect} from "../fixtures/ProjectFixtures";
+import{test,expect} from "../../fixtures/ProjectFixtures";
 
-import user from "../test-data/user.json";
+import user from "../../test-data/user.json";
 
 test("Place Order: Register while Checkout",async({page,HomePage,ProductsPage,CartPage,LoginPage,
     createNewUser,paymentPage})=>{

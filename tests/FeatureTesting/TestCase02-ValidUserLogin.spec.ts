@@ -1,5 +1,5 @@
-import{test,expect} from "../fixtures/ProjectFixtures";
-import user from "../test-data/user.json";
+import{test,expect} from "../../fixtures/ProjectFixtures";
+import user from "../../test-data/user.json";
 
 test("Login User with correct email and password",async({page,HomePage,LoginPage})=>{
 

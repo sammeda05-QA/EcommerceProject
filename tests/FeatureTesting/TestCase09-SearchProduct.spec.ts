@@ -1,6 +1,6 @@
-import {test,expect} from "../fixtures/ProjectFixtures";
+import {test,expect} from "../../fixtures/ProjectFixtures";
 
-import   TestProducts  from "../test-data/TestProducts.json";
+import   TestProducts  from "../../test-data/TestProducts.json";
 
 test("Search Product",async({page,HomePage,ProductsPage})=>{
 
